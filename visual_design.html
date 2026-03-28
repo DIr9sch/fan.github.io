@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视觉设计效果图 - 樊心怡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-bg: #0A0A0A;
+            --color-text-primary: #E0E0E0;
+            --color-text-secondary: #888888;
+            --color-primary: #00F2EA;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --spacing-md: 24px;
+            --spacing-lg: 32px;
+            --spacing-xl: 48px;
+            --container-max-width: 1200px;
+            --nav-height: 96px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeIn 300ms ease-out forwards;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* --- Navigation --- */
+        .main-nav {
+            height: var(--nav-height);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .nav-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--color-text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-primary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--color-primary);
+        }
+
+        /* --- Content --- */
+        .page-header {
+            padding: var(--spacing-xl) 0;
+            text-align: left;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #1a1a1a; /* User explicitly requested color #1a1a1a */
+            background: #ffffff; /* Contrast helper for the requested dark text on dark theme */
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .design-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px; 
+            padding-bottom: var(--spacing-xl);
+        }
+
+        .portfolio-card {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        /* Stagger logic: 24px vertical offset between paired items */
+        .design-grid .portfolio-card:nth-child(odd) {
+            transform: translateY(-12px);
+        }
+
+        .design-grid .portfolio-card:nth-child(even) {
+            transform: translateY(12px);
+        }
+
+        .portfolio-card:hover {
+            transform: scale(1.05) translateY(var(--hover-y, 0)) !important;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0, 242, 234, 0.2);
+            border-color: var(--color-primary);
+        }
+        .design-grid .portfolio-card:nth-child(odd):hover { --hover-y: -12px; }
+        .design-grid .portfolio-card:nth-child(even):hover { --hover-y: 12px; }
+
+        .portfolio-card:hover img {
+            transform: scale(1.1);
+        }
+
+        footer {
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .design-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            h1 { font-size: 24px; }
+        }
+
+        @media (max-width: 375px) {
+            .container { padding: 0 24px; }
+            .design-grid { 
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <a href="fanxinyi_portfolio_prototype.html" class="nav-logo">樊心怡</a>
+            <ul class="nav-links">
+                <li><a href="fanxinyi_portfolio_prototype.html#home">首页</a></li>
+                <li><a href="fanxinyi_portfolio_prototype.html#portfolio">作品集</a></li>
+                <li><a href="visual_design.html" class="active">视觉设计</a></li>
+                <li><a href="fanxinyi_portfolio_prototype.html#about">关于我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>视觉设计效果图</h1>
+        </header>
+
+        <div class="design-grid">
+            <div class="portfolio-card">
+                <img src="portfolio_01.jpg.jpg" alt="国潮风格礼盒系列：橙色、绿色与黄色包装盒设计" loading="lazy">
+            </div>
+            <div class="portfolio-card">
+                <img src="portfolio_02.jpg.jpg" alt="NFC智能咖啡罐 product 设计：展示手机触碰交互场景" loading="lazy">
+            </div>
+            <div class="portfolio-card">
+                <img src="portfolio_03.jpg.jpg" alt="地铁站环境下的浙江戏曲文化推广灯箱广告效果图" loading="lazy">
+            </div>
+            <div class="portfolio-card">
+                <img src="portfolio_04.jpg.jpg" alt="白水豆宝团 IP 形象海报设计：豆腐精灵角色展示" loading="lazy">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 樊心怡. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
